@@ -45,46 +45,88 @@
       border-radius: 9999px;
     }
 
-    /* Certificate / Half-A4 Print & Preview Styling */
-    .cert-wrapper {
-      font-family: 'Times New Roman', serif;
-      border: 3px solid #1d5ba6;
-      padding: 3px;
-      background: #fff;
-      color: #1d5ba6;
+    /* ==================== REFINERY CERTIFICATE / HALF-A4 PRINT STYLING ==================== */
+    .refinery-cert {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #1b4f9c;
+      border: 2.5px solid #1b4f9c;
+      padding: 6px 10px 4px 10px;
       box-sizing: border-box;
       width: 100%;
-    }
-
-    .cert-inner {
-      border: 1.5px solid #1d5ba6;
-      padding: 10px 14px;
-      position: relative;
+      height: 134mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 132mm;
+      position: relative;
     }
 
-    .cert-title {
-      font-family: Georgia, serif;
-      font-size: 24px;
-      font-weight: 900;
-      color: #c8232c;
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-    }
-
-    .cert-banner {
-      background: #1d5ba6;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      font-weight: 800;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      padding: 3px 14px;
+    .refinery-oval-badge {
+      border: 2.5px solid #1b4f9c;
+      border-radius: 50%;
+      padding: 4px 14px;
       display: inline-block;
-      clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+      font-family: 'Times New Roman', serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #1b4f9c;
+      transform: rotate(-7deg);
+      line-height: 1.05;
+      background: #fff;
+    }
+
+    .refinery-main-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 1.5px;
+      color: #1b4f9c;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .refinery-sample-banner {
+      font-family: 'Times New Roman', serif;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: #1b4f9c;
+      border-bottom: 1.5px solid #1b4f9c;
+      display: inline-block;
+      padding: 0 12px 1px 12px;
+      text-transform: uppercase;
+    }
+
+    .vertical-fineness {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #1b4f9c;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .refinery-field-line {
+      border-bottom: 1.2px solid #1b4f9c;
+      min-height: 18px;
+      padding: 0 4px 1px 4px;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .refinery-red-big {
+      color: #d62828;
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     /* Half of an A4 Sheet (Top Half: 210mm x 148.5mm) */
@@ -111,7 +153,7 @@
         height: 148.5mm !important;
         max-width: none !important;
         margin: 0 !important;
-        padding: 7mm 8mm !important;
+        padding: 6mm 8mm !important;
         background: #ffffff !important;
         box-shadow: none !important;
         border: none !important;
@@ -120,9 +162,8 @@
         overflow: hidden;
       }
 
-      .cert-inner {
-        height: 132mm !important;
-        min-height: 132mm !important;
+      .refinery-cert {
+        height: 135mm !important;
       }
     }
   </style>
@@ -190,8 +231,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Customer Name <span class="text-rose-500">*</span></label>
-            <input id="customer-name" type="text" placeholder="e.g. Rahul Sharma / Walk-in" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Customer Name (M/s) <span class="text-rose-500">*</span></label>
+            <input id="customer-name" type="text" placeholder="e.g. HP / Rahul Sharma" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-emerald-500 focus:bg-white" />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Phone Number (Optional)</label>
@@ -206,7 +247,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
             <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i> Items / Particulars
           </span>
-          <span class="text-[11px] font-medium text-slate-400">One underneath another</span>
+          <span class="text-[11px] font-medium text-slate-400">Sample Details</span>
         </div>
 
         <!-- Stacked Item Entry Container -->
@@ -315,19 +356,31 @@
         </p>
 
         <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Shop / Lab Name <span class="text-rose-500">*</span></label>
-            <input id="setting-shop-name" type="text" placeholder="e.g. HARI OM TESTING CENTER" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Badge Short Name</label>
+              <input id="setting-shop-badge" type="text" placeholder="e.g. H.P.R" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Shop / Refinery Name <span class="text-rose-500">*</span></label>
+              <input id="setting-shop-name" type="text" placeholder="e.g. REFINERY" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline / Subtitle</label>
-            <input id="setting-shop-tagline" type="text" placeholder="e.g. Computerized Gold & Silver X-Ray Testing" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Sample Banner Title</label>
+              <input id="setting-shop-tagline" type="text" placeholder="e.g. SILVER SAMPLE" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Regd. No. (Top Left)</label>
+              <input id="setting-shop-regd" type="text" placeholder="e.g. Regd. No. 202 / 2003 / MS" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
+            </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Address</label>
-            <textarea id="setting-shop-address" rows="2" placeholder="e.g. Shop No. 12, Saraf Bazar, Pune, Maharashtra" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white"></textarea>
+            <textarea id="setting-shop-address" rows="2" placeholder="e.g. 2/5, Perumal Koil West, 4th Street, Salem - 636001" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white"></textarea>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -336,21 +389,21 @@
               <input id="setting-shop-phone" type="text" placeholder="e.g. +91 98765 43210" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Certificate Footer Note</label>
-              <input id="setting-shop-footer" type="text" placeholder="e.g. Authorized Signatory" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Prop / Signatory Line</label>
+              <input id="setting-shop-footer" type="text" placeholder="e.g. For NEW H.P.R REFINERY" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 focus:bg-white" />
             </div>
           </div>
 
           <!-- Shop Logo Upload -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Logo (Optional)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Center Emblem / Logo (Optional)</label>
             <div class="flex items-center gap-3">
               <div id="shop-logo-preview-box" class="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                 <i data-lucide="image" class="w-5 h-5 text-slate-400"></i>
               </div>
               <div class="flex-1 flex flex-wrap gap-2">
                 <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Logo
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Emblem
                   <input id="setting-shop-logo" type="file" accept="image/*" onchange="handleShopLogoUpload(event)" class="hidden" />
                 </label>
                 <button type="button" onclick="removeShopLogo()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">
@@ -408,7 +461,7 @@
 
       <!-- Printable Area -->
       <div class="p-4 bg-slate-100 overflow-x-auto">
-        <div id="printable-receipt-area" class="mx-auto bg-white shadow-md" style="width: 210mm; min-height: 148.5mm; padding: 7mm 8mm;">
+        <div id="printable-receipt-area" class="mx-auto bg-white shadow-md" style="width: 210mm; min-height: 148.5mm; padding: 6mm 8mm;">
           <!-- Dynamic Certificate Content Injected Here -->
         </div>
       </div>
@@ -429,17 +482,19 @@
   <script>
     // ==================== STORAGE KEYS ====================
     const STORAGE_KEY_RECORDS = 'testing_form_records_v2';
-    const STORAGE_KEY_SHOP = 'testing_form_shop_details_v2';
+    const STORAGE_KEY_SHOP = 'testing_form_shop_details_v3';
     const STORAGE_KEY_SERIAL = 'testing_form_next_serial_v1';
 
     // ==================== STATE ====================
     let records = [];
     let shopSettings = {
-      name: 'TESTING CENTER',
-      tagline: 'Computerized Gold & Silver Testing Certificate',
+      badge: 'H.P.R',
+      name: 'REFINERY',
+      tagline: 'SILVER SAMPLE',
+      regd: '',
       address: '',
       phone: '',
-      footer: 'Authorized Signatory',
+      footer: 'For NEW H.P.R REFINERY',
       logo: ''
     };
     let rowCounter = 0;
@@ -503,11 +558,13 @@
         document.getElementById('header-shop-sub').textContent = shopSettings.tagline;
       }
 
+      document.getElementById('setting-shop-badge').value = shopSettings.badge || '';
       document.getElementById('setting-shop-name').value = shopSettings.name || '';
       document.getElementById('setting-shop-tagline').value = shopSettings.tagline || '';
+      document.getElementById('setting-shop-regd').value = shopSettings.regd || '';
       document.getElementById('setting-shop-address').value = shopSettings.address || '';
       document.getElementById('setting-shop-phone').value = shopSettings.phone || '';
-      document.getElementById('setting-shop-footer').value = shopSettings.footer || 'Authorized Signatory';
+      document.getElementById('setting-shop-footer').value = shopSettings.footer || '';
 
       const logoBox = document.getElementById('shop-logo-preview-box');
       if (shopSettings.logo) {
@@ -521,15 +578,17 @@
     function saveShopSettings() {
       const name = document.getElementById('setting-shop-name').value.trim();
       if (!name) {
-        showToast('Please enter your Shop / Lab Name', 'error');
+        showToast('Please enter your Shop / Refinery Name', 'error');
         return;
       }
 
+      shopSettings.badge = document.getElementById('setting-shop-badge').value.trim();
       shopSettings.name = name;
       shopSettings.tagline = document.getElementById('setting-shop-tagline').value.trim();
+      shopSettings.regd = document.getElementById('setting-shop-regd').value.trim();
       shopSettings.address = document.getElementById('setting-shop-address').value.trim();
       shopSettings.phone = document.getElementById('setting-shop-phone').value.trim();
-      shopSettings.footer = document.getElementById('setting-shop-footer').value.trim() || 'Authorized Signatory';
+      shopSettings.footer = document.getElementById('setting-shop-footer').value.trim();
 
       localStorage.setItem(STORAGE_KEY_SHOP, JSON.stringify(shopSettings));
       applyShopSettingsToUI();
@@ -544,7 +603,7 @@
         shopSettings.logo = base64;
         localStorage.setItem(STORAGE_KEY_SHOP, JSON.stringify(shopSettings));
         applyShopSettingsToUI();
-        showToast('Shop logo saved!');
+        showToast('Emblem logo saved!');
       });
     }
 
@@ -552,7 +611,7 @@
       shopSettings.logo = '';
       localStorage.setItem(STORAGE_KEY_SHOP, JSON.stringify(shopSettings));
       applyShopSettingsToUI();
-      showToast('Shop logo removed');
+      showToast('Emblem logo removed');
     }
 
     // ==================== TAB NAVIGATION ====================
@@ -595,7 +654,7 @@
         <!-- 1. Item Name -->
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Item Name</label>
-          <input type="text" placeholder="e.g. Gold Chain / Silver Payal" value="${escapeHtml(prefill.name || '')}"
+          <input type="text" placeholder="e.g. Katcha / Silver Bar / Ornament" value="${escapeHtml(prefill.name || '')}"
             oninput="recalculateTotals()"
             class="item-name w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
@@ -646,7 +705,7 @@
           <div class="flex items-center gap-2.5">
             <img src="${prefill.image || ''}" alt="Item" onclick="openRowImageZoom('${rowId}')" class="row-thumb w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer" />
             <div>
-              <p class="text-xs font-bold text-slate-700">Item Photo Attached</p>
+              <p class="text-xs font-bold text-slate-700">Sample Photo Attached</p>
               <button type="button" onclick="openRowImageZoom('${rowId}')" class="text-[11px] text-sky-600 font-semibold hover:underline">Tap to view full image</button>
             </div>
           </div>
@@ -819,8 +878,8 @@
 
         if (name || mark || weight > 0 || touch > 0 || pure > 0 || image) {
           items.push({
-            name: name || 'Item',
-            mark: mark || '—',
+            name: name || 'Sample',
+            mark: mark || '',
             weight: weight.toFixed(3),
             touch: touch.toFixed(2),
             pure: pure.toFixed(3),
@@ -913,124 +972,209 @@
       if (showNotification) showToast('Form cleared');
     }
 
-    // ==================== HALF-A4 CERTIFICATE ====================
-    // Layout: Customer & Number details on the LEFT before Product Image -> Product Image in MIDDLE -> Product Details (with BIG PURE) on the RIGHT
+    // ==================== NUMBER TO WORDS HELPER (FOR BOTTOM LEFT & RIGHT FINENESS WORDS) ====================
+    function numberToDigitWords(numStr) {
+      const wordsMap = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
+      const cleanInt = String(Math.round(parseFloat(numStr) || 0)).padStart(2, '0');
+      const digits = cleanInt.split('');
+      return {
+        firstWord: wordsMap[parseInt(digits[0], 10)] || 'ZERO',
+        secondWord: wordsMap[parseInt(digits[1], 10)] || 'ZERO',
+        displayTwoDigit: cleanInt
+      };
+    }
+
+    // ==================== HALF-A4 REFINERY CERTIFICATE RENDERING (MATCHING REFERENCE FORMAT) ====================
     function renderHalfA4Certificate(record) {
       const container = document.getElementById('printable-receipt-area');
       const formattedDate = formatDisplayDate(record.billDate);
 
-      const primaryItem = record.items[0] || { name: '—', mark: '—', weight: '0.000', touch: '0.00', pure: '0.000', image: '' };
-      const photoItem = record.items.find((it) => it.image) || primaryItem;
+      const item = record.items[0] || {
+        name: '',
+        mark: '',
+        weight: '0.000',
+        touch: '0.00',
+        pure: '0.000',
+        image: ''
+      };
 
-      const imagePanelHtml = photoItem.image
-        ? `
-          <div style="border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 4px; background: #f8fafc; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
-            <img src="${photoItem.image}" alt="${escapeHtml(photoItem.name)}" style="width: 100%; max-height: 82mm; object-fit: contain; border-radius: 2px; display: block;" />
-            <div style="font-size: 9.5px; font-weight: 800; color: #1d5ba6; margin-top: 3px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
-              ${escapeHtml(photoItem.name)}
-            </div>
-          </div>
-        `
+      // Touch / Pure display values matching the refinery layout
+      const touchNumber = parseFloat(item.touch) || 0;
+      const pureNumber = parseFloat(item.pure) || 0;
+      const touchRounded = touchNumber % 1 === 0 ? String(Math.round(touchNumber)) : touchNumber.toFixed(2);
+      const pureDisplay = pureNumber % 1 === 0 ? String(Math.round(pureNumber)) : pureNumber.toFixed(3);
+      const digitWords = numberToDigitWords(pureNumber > 0 ? pureNumber : touchNumber);
+
+      const badgeText = escapeHtml(shopSettings.badge || 'H.P.R');
+      const shopTitle = escapeHtml(shopSettings.name || 'REFINERY');
+      const sampleBanner = escapeHtml(shopSettings.tagline || 'SILVER SAMPLE');
+      const regdText = escapeHtml(shopSettings.regd || '');
+      const addressText = escapeHtml(shopSettings.address || '');
+      const phoneText = escapeHtml(shopSettings.phone || '');
+      const propFooter = escapeHtml(shopSettings.footer || `For ${shopTitle}`);
+
+      const centerEmblemHtml = shopSettings.logo
+        ? `<img src="${shopSettings.logo}" alt="Emblem" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%; border: 2px solid #1b4f9c; padding: 2px; background: #fff;" />`
         : `
-          <div style="border: 1.5px dashed #94a3b8; border-radius: 4px; background: #f8fafc; height: 100%; min-height: 78mm; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; text-align: center; padding: 6px;">
-            <div style="font-size: 11px; font-weight: 700;">No Image</div>
-            <div style="font-size: 9px; margin-top: 2px;">Attach an image to display here</div>
+          <div style="width: 68px; height: 68px; border-radius: 50%; border: 2.5px solid #1b4f9c; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, #eff6ff 0%, #dbeafe 100%); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px #1b4f9c;">
+            <div style="font-size: 8px; font-weight: 900; letter-spacing: 0.5px; color: #1b4f9c;">PURITY</div>
+            <div style="font-size: 13px; font-weight: 900; color: #1b4f9c; line-height: 1.1;">${badgeText}</div>
+            <div style="font-size: 7px; font-weight: 800; color: #1b4f9c;">TESTED</div>
           </div>
         `;
 
-      const rightDetailsHtml = record.items.map((item, idx) => `
-        <div style="${idx > 0 ? 'margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1;' : ''} background: #f8fafc; border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 7px 9px;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 5px;">
-            <span style="font-size: 12px; font-weight: 800; color: #0f172a;">${escapeHtml(item.name)}</span>
-            <span style="font-size: 10.5px; font-weight: 800; color: #1d5ba6; background: #eff6ff; padding: 1px 6px; border-radius: 3px;">Mark: ${escapeHtml(item.mark || '—')}</span>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 11.5px; font-weight: 700; color: #1e293b; align-items: center;">
-            <div>Weight: <span style="color: #0f172a;">${item.weight} g</span></div>
-            <div>Touch: <span style="color: #c8232c;">${item.touch} %</span></div>
-          </div>
-
-          <!-- BIG PURE DISPLAY -->
-          <div style="margin-top: 7px; padding: 6px 8px; background: #eff6ff; border: 1.5px solid #1d5ba6; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 12px; font-weight: 900; color: #1d5ba6; letter-spacing: 0.5px; text-transform: uppercase;">PURE</span>
-            <span style="font-size: 24px; font-weight: 900; color: #c8232c; line-height: 1; font-family: Georgia, serif;">${item.pure} g</span>
-          </div>
-        </div>
-      `).join('');
+      const photoBoxHtml = item.image
+        ? `<img src="${item.image}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />`
+        : `<div style="font-size: 10px; font-weight: 700; color: #64748b; text-align: center; padding: 6px;">Sample Photo</div>`;
 
       container.innerHTML = `
-        <div class="cert-wrapper">
-          <div class="cert-inner">
-            <!-- Top Shop Header -->
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #1d5ba6; padding-bottom: 5px; margin-bottom: 7px;">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                ${shopSettings.logo ? `<img src="${shopSettings.logo}" alt="Logo" style="width: 42px; height: 42px; object-fit: contain;" />` : ''}
-                <div>
-                  <div class="cert-title">${escapeHtml(shopSettings.name || 'TESTING CENTER')}</div>
-                  ${shopSettings.tagline ? `<div style="font-size: 10px; font-weight: 700; color: #1d5ba6; margin-top: 1px;">${escapeHtml(shopSettings.tagline)}</div>` : ''}
-                  ${shopSettings.address ? `<div style="font-size: 9.5px; color: #334155;">${escapeHtml(shopSettings.address)}</div>` : ''}
-                </div>
-              </div>
-              <div style="text-align: right; font-size: 10px; font-weight: 700;">
-                ${shopSettings.phone ? `<div>Ph: ${escapeHtml(shopSettings.phone)}</div>` : ''}
-                <div style="margin-top: 3px;">
-                  <span class="cert-banner">TESTING REPORT</span>
-                </div>
-              </div>
+        <div class="refinery-cert">
+          <!-- TOP HEADER BAR -->
+          <div>
+            <!-- Top Micro Line: Regd No. & Cell -->
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; color: #1b4f9c; margin-bottom: 2px;">
+              <div>${regdText ? regdText : '&nbsp;'}</div>
+              <div>${phoneText ? `Cell : ${phoneText}` : '&nbsp;'}</div>
             </div>
 
-            <!-- 3-Column Body: LEFT = Customer & Number Details | MIDDLE = Product Image | RIGHT = Product Details & BIG PURE -->
-            <div style="display: grid; grid-template-columns: 27% 31% 42%; gap: 8px; align-items: stretch; flex: 1;">
-              <!-- LEFT: Customer & Number Details (Before Product Image) -->
-              <div style="border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 7px 8px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; font-weight: 700; color: #0f172a;">
-                <div style="space-y: 5px;">
-                  <div style="font-size: 10px; font-weight: 900; text-transform: uppercase; color: #1d5ba6; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-bottom: 5px;">
-                    Customer Details
-                  </div>
-                  <div style="margin-bottom: 5px;">
-                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">S. No.</div>
-                    <div style="font-size: 13px; font-weight: 900; color: #c8232c;">${escapeHtml(record.billNumber)}</div>
-                  </div>
-                  <div style="margin-bottom: 5px;">
-                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Customer Name</div>
-                    <div style="font-size: 11.5px; font-weight: 800; word-break: break-word;">${escapeHtml(record.customerName)}</div>
-                  </div>
-                  <div style="margin-bottom: 5px;">
-                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Phone No.</div>
-                    <div style="font-size: 11px; font-weight: 700;">${escapeHtml(record.customerPhone || '—')}</div>
-                  </div>
-                  <div>
-                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Date</div>
-                    <div style="font-size: 11px; font-weight: 700;">${formattedDate}</div>
-                  </div>
+            <!-- Main Header Row: Date/M/s on Left | Oval Badge + Emblem + Title on Right/Center -->
+            <div style="display: grid; grid-template-columns: 31% 69%; gap: 8px; align-items: start;">
+              <!-- Left Top: Date & M/s -->
+              <div style="padding-top: 2px; font-size: 11px; font-weight: 700;">
+                <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 5px;">
+                  <span style="white-space: nowrap;">Date :</span>
+                  <span style="border-bottom: 1px solid #1b4f9c; flex: 1; font-weight: 800; color: #0f172a; padding-left: 3px;">${formattedDate}</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 4px;">
+                  <span style="white-space: nowrap;">M/s</span>
+                  <span style="border-bottom: 1px solid #1b4f9c; flex: 1; font-weight: 800; color: #0f172a; text-align: center; padding: 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${escapeHtml(record.customerName)}${record.customerPhone ? ` (${escapeHtml(record.customerPhone)})` : ''}
+                  </span>
                 </div>
               </div>
 
-              <!-- MIDDLE: Product Image -->
-              <div>
-                ${imagePanelHtml}
-              </div>
-
-              <!-- RIGHT: Product Details & BIG PURE -->
-              <div style="display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  ${rightDetailsHtml}
-                </div>
-
-                <!-- Footer Signature -->
-                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; padding-top: 4px; border-top: 1px dashed #94a3b8; font-size: 9.5px;">
-                  <div style="color: #475569; max-width: 52%;">
-                    * Sample test report.
-                  </div>
-                  <div style="text-align: center; min-width: 105px;">
-                    <div style="height: 14px;"></div>
-                    <div style="border-top: 1px solid #1d5ba6; padding-top: 2px; font-weight: 700; color: #1d5ba6;">
-                      ${escapeHtml(shopSettings.footer || 'Authorized Signatory')}
+              <!-- Center-Right Top: Oval Logo + Title + Address + SILVER SAMPLE -->
+              <div style="text-align: center;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                  ${badgeText ? `
+                    <div style="position: relative; display: inline-flex; align-items: center;">
+                      <span style="font-size: 8px; font-weight: 900; position: absolute; top: -6px; left: -12px; color: #1b4f9c;">NEW</span>
+                      <div class="refinery-oval-badge">${badgeText}</div>
                     </div>
-                  </div>
+                  ` : ''}
+                  <div class="refinery-main-title">${shopTitle}</div>
+                </div>
+                ${addressText ? `<div style="font-size: 9.5px; font-weight: 700; color: #1b4f9c; margin-top: 3px;">${addressText}</div>` : ''}
+                <div style="margin-top: 3px;">
+                  <span class="refinery-sample-banner">${sampleBanner}</span>
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- MIDDLE BODY: LEFT (Item Name + Sample Photo + Word Digits) | CENTER (Vertical FINENESS + Seal + Mark) | RIGHT (S.No, W, T, P + Prop) -->
+          <div style="display: grid; grid-template-columns: 31% 33% 36%; gap: 8px; align-items: stretch; flex: 1; margin-top: 4px;">
+            
+            <!-- COLUMN 1 (LEFT): Item Name Line + Rectangular Product Photo + Bottom Left Word Digits -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="border-bottom: 1.2px solid #1b4f9c; text-align: center; font-size: 12px; font-weight: 800; color: #0f172a; padding-bottom: 1px; margin-bottom: 5px; min-height: 17px;">
+                  ${escapeHtml(item.name || 'Sample')}
+                </div>
+                <div style="width: 100%; height: 50mm; border: 1.5px solid #1b4f9c; background: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                  ${photoBoxHtml}
+                </div>
+              </div>
+
+              <!-- Bottom Left: Digit Words + Red Touch/Pure Display -->
+              <div style="padding-top: 4px;">
+                <div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: #1b4f9c; padding: 0 4px;">
+                  <span>${digitWords.firstWord}</span>
+                  <span>${digitWords.secondWord}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMN 2 (CENTER): Vertical FINENESS + Circular Seal + Mark Line + Big Red Pure/Touch Star -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-top: 2px;">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
+                <div class="vertical-fineness">FINENESS</div>
+                <div>${centerEmblemHtml}</div>
+              </div>
+
+              <!-- Mark Field -->
+              <div style="width: 100%; margin-top: 4px;">
+                <div style="font-size: 10.5px; font-weight: 800; color: #1b4f9c; text-align: left; padding-left: 8px;">Mark</div>
+                <div class="refinery-field-line" style="font-size: 12px;">
+                  ${escapeHtml(item.mark || 'n/rt')}
+                </div>
+              </div>
+
+              <!-- Big Red Purity Highlight (Matching "80 ★ 80" style with Big Pure) -->
+              <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 2px;">
+                <span class="refinery-red-big">${touchRounded}</span>
+                <span style="color: #1b4f9c; font-size: 16px; line-height: 1;">★</span>
+                <span class="refinery-red-big" style="font-size: 32px;">${pureDisplay}</span>
+              </div>
+            </div>
+
+            <!-- COLUMN 3 (RIGHT): S. No., W, T, P (Big Pure) + Prop Signature + Bottom Right Digit Words -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; padding-left: 4px;">
+              <div style="display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; font-weight: 800;">
+                <!-- S. No. -->
+                <div style="display: flex; align-items: flex-end; gap: 6px;">
+                  <span style="width: 38px; white-space: nowrap;">S. No.</span>
+                  <div class="refinery-field-line" style="flex: 1; font-size: 14px; font-weight: 900; color: #0f172a;">
+                    ${escapeHtml(record.billNumber)}
+                  </div>
+                </div>
+
+                <!-- W (Weight) -->
+                <div style="display: flex; align-items: flex-end; gap: 6px;">
+                  <span style="width: 38px; white-space: nowrap;">W</span>
+                  <div class="refinery-field-line" style="flex: 1;">
+                    ${item.weight} g
+                  </div>
+                </div>
+
+                <!-- T (Touch) -->
+                <div style="display: flex; align-items: flex-end; gap: 6px;">
+                  <span style="width: 38px; white-space: nowrap;">T</span>
+                  <div class="refinery-field-line" style="flex: 1;">
+                    ${item.touch} %
+                  </div>
+                </div>
+
+                <!-- P (Pure — EXTRA BIG) -->
+                <div style="display: flex; align-items: flex-end; gap: 6px; margin-top: 2px;">
+                  <span style="width: 38px; white-space: nowrap; font-size: 13px; font-weight: 900;">P</span>
+                  <div class="refinery-field-line" style="flex: 1; min-height: 26px; font-size: 24px; font-weight: 900; color: #d62828; font-family: Georgia, serif;">
+                    ${item.pure} g
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prop & Signatory -->
+              <div style="margin-top: 6px; font-size: 9.5px; font-weight: 700;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <span>Prop</span>
+                  <div style="text-align: right;">
+                    <div style="font-weight: 800;">${propFooter}</div>
+                  </div>
+                </div>
+
+                <!-- Bottom Right Digit Words -->
+                <div style="display: flex; justify-content: space-around; font-size: 10.5px; font-weight: 900; letter-spacing: 0.5px; color: #1b4f9c; margin-top: 4px;">
+                  <span>${digitWords.firstWord}</span>
+                  <span>${digitWords.secondWord}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM DISCLAIMER LINE -->
+          <div style="border-top: 1px solid #1b4f9c; margin-top: 3px; padding-top: 2px; text-align: center; font-size: 8.5px; font-weight: 700; color: #1b4f9c;">
+            This Report is Only For Sample Not Responsibility for Melting Result
           </div>
         </div>
       `;
@@ -1104,7 +1248,7 @@
                     <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">#${escapeHtml(rec.billNumber)}</span>
                     <h3 class="font-bold text-sm text-slate-800">${escapeHtml(rec.customerName)}</h3>
                   </div>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${formatDisplayDate(rec.billDate)} • Mark: ${escapeHtml(rec.items[0]?.mark || '—')}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${formatDisplayDate(rec.billDate)} • ${escapeHtml(rec.items[0]?.name || 'Sample')} ${rec.items[0]?.mark ? `(Mark: ${escapeHtml(rec.items[0].mark)})` : ''}</p>
                 </div>
               </div>
               <div class="text-right">
