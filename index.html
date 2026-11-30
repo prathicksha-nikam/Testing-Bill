@@ -61,21 +61,6 @@
       position: relative;
     }
 
-    .refinery-oval-badge {
-      border: 2.5px solid #1b4f9c;
-      border-radius: 50%;
-      padding: 4px 14px;
-      display: inline-block;
-      font-family: 'Times New Roman', serif;
-      font-weight: 900;
-      font-size: 20px;
-      letter-spacing: 1px;
-      color: #1b4f9c;
-      transform: rotate(-7deg);
-      line-height: 1.05;
-      background: #fff;
-    }
-
     .refinery-main-title {
       font-family: Arial, Helvetica, sans-serif;
       font-weight: 900;
@@ -89,7 +74,7 @@
     .refinery-sample-banner {
       font-family: 'Times New Roman', serif;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 1px;
       color: #1b4f9c;
       border-bottom: 1.5px solid #1b4f9c;
@@ -356,15 +341,9 @@
         </p>
 
         <div class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Badge Short Name</label>
-              <input id="setting-shop-badge" type="text" placeholder="e.g. H.P.R" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold focus:outline-none focus:border-emerald-500 focus:bg-white" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Shop / Refinery Name <span class="text-rose-500">*</span></label>
-              <input id="setting-shop-name" type="text" placeholder="e.g. REFINERY" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white" />
-            </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Shop / Refinery Name <span class="text-rose-500">*</span></label>
+            <input id="setting-shop-name" type="text" placeholder="e.g. REFINERY" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -394,16 +373,16 @@
             </div>
           </div>
 
-          <!-- Shop Logo Upload -->
+          <!-- Shop Logo Upload (Appears fixed before Shop Name in header & center emblem) -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Center Emblem / Logo (Optional)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Logo (Fixed Before Shop Name)</label>
             <div class="flex items-center gap-3">
               <div id="shop-logo-preview-box" class="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                 <i data-lucide="image" class="w-5 h-5 text-slate-400"></i>
               </div>
               <div class="flex-1 flex flex-wrap gap-2">
                 <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Emblem
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Logo
                   <input id="setting-shop-logo" type="file" accept="image/*" onchange="handleShopLogoUpload(event)" class="hidden" />
                 </label>
                 <button type="button" onclick="removeShopLogo()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">
@@ -482,13 +461,12 @@
   <script>
     // ==================== STORAGE KEYS ====================
     const STORAGE_KEY_RECORDS = 'testing_form_records_v2';
-    const STORAGE_KEY_SHOP = 'testing_form_shop_details_v3';
+    const STORAGE_KEY_SHOP = 'testing_form_shop_details_v4';
     const STORAGE_KEY_SERIAL = 'testing_form_next_serial_v1';
 
     // ==================== STATE ====================
     let records = [];
     let shopSettings = {
-      badge: 'H.P.R',
       name: 'REFINERY',
       tagline: 'SILVER SAMPLE',
       regd: '',
@@ -558,7 +536,6 @@
         document.getElementById('header-shop-sub').textContent = shopSettings.tagline;
       }
 
-      document.getElementById('setting-shop-badge').value = shopSettings.badge || '';
       document.getElementById('setting-shop-name').value = shopSettings.name || '';
       document.getElementById('setting-shop-tagline').value = shopSettings.tagline || '';
       document.getElementById('setting-shop-regd').value = shopSettings.regd || '';
@@ -582,7 +559,6 @@
         return;
       }
 
-      shopSettings.badge = document.getElementById('setting-shop-badge').value.trim();
       shopSettings.name = name;
       shopSettings.tagline = document.getElementById('setting-shop-tagline').value.trim();
       shopSettings.regd = document.getElementById('setting-shop-regd').value.trim();
@@ -603,7 +579,7 @@
         shopSettings.logo = base64;
         localStorage.setItem(STORAGE_KEY_SHOP, JSON.stringify(shopSettings));
         applyShopSettingsToUI();
-        showToast('Emblem logo saved!');
+        showToast('Shop logo saved!');
       });
     }
 
@@ -611,7 +587,7 @@
       shopSettings.logo = '';
       localStorage.setItem(STORAGE_KEY_SHOP, JSON.stringify(shopSettings));
       applyShopSettingsToUI();
-      showToast('Emblem logo removed');
+      showToast('Shop logo removed');
     }
 
     // ==================== TAB NAVIGATION ====================
@@ -638,7 +614,7 @@
       }
     }
 
-    // ==================== STACKED ITEM ENTRY (ONE UNDERNEATH ANOTHER + MARK + ADD IMAGE) ====================
+    // ==================== STACKED ITEM ENTRY ====================
     function renderStackedItemCard(prefill = {}) {
       rowCounter++;
       const rowId = `item-row-${rowCounter}`;
@@ -651,7 +627,6 @@
       rowEl.dataset.image = prefill.image || '';
 
       rowEl.innerHTML = `
-        <!-- 1. Item Name -->
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Item Name</label>
           <input type="text" placeholder="e.g. Katcha / Silver Bar / Ornament" value="${escapeHtml(prefill.name || '')}"
@@ -659,7 +634,6 @@
             class="item-name w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- 2. Mark -->
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Mark</label>
           <input type="text" placeholder="e.g. 916 / HUID / Stamp Mark" value="${escapeHtml(prefill.mark || '')}"
@@ -667,7 +641,6 @@
             class="item-mark w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- 3. Weight -->
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Weight (g)</label>
           <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.weight || ''}"
@@ -675,7 +648,6 @@
             class="item-weight w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- 4. Touch -->
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Touch (%)</label>
           <input type="number" step="0.01" min="0" max="100" placeholder="0.00" value="${prefill.touch || ''}"
@@ -683,7 +655,6 @@
             class="item-touch w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- 5. Pure -->
         <div>
           <label class="block text-[11px] font-bold text-emerald-700 mb-1">Pure (g)</label>
           <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.pure || ''}"
@@ -691,7 +662,6 @@
             class="item-pure w-full px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- 6. Add Image Button -->
         <div class="pt-1">
           <label class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center gap-2 text-xs font-bold transition active:scale-[0.99]">
             <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
@@ -700,7 +670,6 @@
           </label>
         </div>
 
-        <!-- Attached Image Preview Strip -->
         <div class="row-image-preview ${prefill.image ? 'flex' : 'hidden'} items-center justify-between bg-white border border-slate-200 rounded-xl px-2.5 py-2">
           <div class="flex items-center gap-2.5">
             <img src="${prefill.image || ''}" alt="Item" onclick="openRowImageZoom('${rowId}')" class="row-thumb w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer" />
@@ -972,19 +941,44 @@
       if (showNotification) showToast('Form cleared');
     }
 
-    // ==================== NUMBER TO WORDS HELPER (FOR BOTTOM LEFT & RIGHT FINENESS WORDS) ====================
-    function numberToDigitWords(numStr) {
-      const wordsMap = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
-      const cleanInt = String(Math.round(parseFloat(numStr) || 0)).padStart(2, '0');
-      const digits = cleanInt.split('');
+    // ==================== TOUCH NUMBER TO WORDS HELPER ====================
+    function touchToNumberWords(touchStr) {
+      const digitWordMap = {
+        '0': 'ZERO',
+        '1': 'ONE',
+        '2': 'TWO',
+        '3': 'THREE',
+        '4': 'FOUR',
+        '5': 'FIVE',
+        '6': 'SIX',
+        '7': 'SEVEN',
+        '8': 'EIGHT',
+        '9': 'NINE'
+      };
+
+      const num = parseFloat(touchStr);
+      if (isNaN(num) || num === 0) {
+        return {
+          formattedTouch: '',
+          words: []
+        };
+      }
+
+      // Trim unnecessary trailing zeroes while preserving decimals like 91.60 -> 91.6 or 80.00 -> 80
+      const cleanStr = Number.isInteger(num) ? String(num) : String(parseFloat(num.toFixed(3)));
+      const parts = cleanStr.split('.');
+      const wholeDigits = parts[0].split('').map((ch) => digitWordMap[ch] || '');
+      const decDigits = parts[1] ? parts[1].split('').map((ch) => digitWordMap[ch] || '') : [];
+
+      const words = parts[1] ? [...wholeDigits, 'POINT', ...decDigits] : wholeDigits;
+
       return {
-        firstWord: wordsMap[parseInt(digits[0], 10)] || 'ZERO',
-        secondWord: wordsMap[parseInt(digits[1], 10)] || 'ZERO',
-        displayTwoDigit: cleanInt
+        formattedTouch: cleanStr,
+        words: words.filter(Boolean)
       };
     }
 
-    // ==================== HALF-A4 REFINERY CERTIFICATE RENDERING (MATCHING REFERENCE FORMAT) ====================
+    // ==================== HALF-A4 PRINTABLE FORM RENDERING ====================
     function renderHalfA4Certificate(record) {
       const container = document.getElementById('printable-receipt-area');
       const formattedDate = formatDisplayDate(record.billDate);
@@ -992,20 +986,15 @@
       const item = record.items[0] || {
         name: '',
         mark: '',
-        weight: '0.000',
-        touch: '0.00',
-        pure: '0.000',
+        weight: '',
+        touch: '',
+        pure: '',
         image: ''
       };
 
-      // Touch / Pure display values matching the refinery layout
-      const touchNumber = parseFloat(item.touch) || 0;
-      const pureNumber = parseFloat(item.pure) || 0;
-      const touchRounded = touchNumber % 1 === 0 ? String(Math.round(touchNumber)) : touchNumber.toFixed(2);
-      const pureDisplay = pureNumber % 1 === 0 ? String(Math.round(pureNumber)) : pureNumber.toFixed(3);
-      const digitWords = numberToDigitWords(pureNumber > 0 ? pureNumber : touchNumber);
+      const touchInfo = touchToNumberWords(item.touch);
+      const hasTouch = Boolean(touchInfo.formattedTouch);
 
-      const badgeText = escapeHtml(shopSettings.badge || 'H.P.R');
       const shopTitle = escapeHtml(shopSettings.name || 'REFINERY');
       const sampleBanner = escapeHtml(shopSettings.tagline || 'SILVER SAMPLE');
       const regdText = escapeHtml(shopSettings.regd || '');
@@ -1013,19 +1002,31 @@
       const phoneText = escapeHtml(shopSettings.phone || '');
       const propFooter = escapeHtml(shopSettings.footer || `For ${shopTitle}`);
 
-      const centerEmblemHtml = shopSettings.logo
-        ? `<img src="${shopSettings.logo}" alt="Emblem" style="width: 68px; height: 68px; object-fit: contain; border-radius: 50%; border: 2px solid #1b4f9c; padding: 2px; background: #fff;" />`
+      // Fixed Logo before Shop Name
+      const prefixLogoHtml = shopSettings.logo
+        ? `<img src="${shopSettings.logo}" alt="Logo" style="width: 36px; height: 36px; object-fit: contain; flex-shrink: 0;" />`
         : `
-          <div style="width: 68px; height: 68px; border-radius: 50%; border: 2.5px solid #1b4f9c; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, #eff6ff 0%, #dbeafe 100%); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px #1b4f9c;">
-            <div style="font-size: 8px; font-weight: 900; letter-spacing: 0.5px; color: #1b4f9c;">PURITY</div>
-            <div style="font-size: 13px; font-weight: 900; color: #1b4f9c; line-height: 1.1;">${badgeText}</div>
-            <div style="font-size: 7px; font-weight: 800; color: #1b4f9c;">TESTED</div>
+          <div style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid #1b4f9c; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; color: #1b4f9c; flex-shrink: 0; background: #eff6ff;">
+            LOGO
           </div>
         `;
+
+      // Fineness emblem in its exact center position
+      const finenessSealHtml = `
+        <div style="width: 68px; height: 68px; border-radius: 50%; border: 2.5px solid #1b4f9c; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, #eff6ff 0%, #dbeafe 100%); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px #1b4f9c;">
+          <div style="font-size: 8px; font-weight: 900; letter-spacing: 0.5px; color: #1b4f9c;">PURITY</div>
+          <div style="font-size: 11px; font-weight: 900; color: #1b4f9c; line-height: 1.1; padding: 0 4px; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${shopTitle}</div>
+          <div style="font-size: 7px; font-weight: 800; color: #1b4f9c;">TESTED</div>
+        </div>
+      `;
 
       const photoBoxHtml = item.image
         ? `<img src="${item.image}" alt="${escapeHtml(item.name)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />`
         : `<div style="font-size: 10px; font-weight: 700; color: #64748b; text-align: center; padding: 6px;">Sample Photo</div>`;
+
+      const touchWordsHtml = hasTouch
+        ? touchInfo.words.map((w) => `<span>${escapeHtml(w)}</span>`).join('')
+        : '';
 
       container.innerHTML = `
         <div class="refinery-cert">
@@ -1037,8 +1038,8 @@
               <div>${phoneText ? `Cell : ${phoneText}` : '&nbsp;'}</div>
             </div>
 
-            <!-- Main Header Row: Date/M/s on Left | Oval Badge + Emblem + Title on Right/Center -->
-            <div style="display: grid; grid-template-columns: 31% 69%; gap: 8px; align-items: start;">
+            <!-- Main Header Row: Date/M/s on Left | Centered Logo + Shop Name + Address on Right/Center -->
+            <div style="display: grid; grid-template-columns: 30% 70%; gap: 8px; align-items: start;">
               <!-- Left Top: Date & M/s -->
               <div style="padding-top: 2px; font-size: 11px; font-weight: 700;">
                 <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 5px;">
@@ -1053,29 +1054,21 @@
                 </div>
               </div>
 
-              <!-- Center-Right Top: Oval Logo + Title + Address + SILVER SAMPLE -->
+              <!-- Center-Top: Fixed Logo Before Centered Shop Name + Address -->
               <div style="text-align: center;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-                  ${badgeText ? `
-                    <div style="position: relative; display: inline-flex; align-items: center;">
-                      <span style="font-size: 8px; font-weight: 900; position: absolute; top: -6px; left: -12px; color: #1b4f9c;">NEW</span>
-                      <div class="refinery-oval-badge">${badgeText}</div>
-                    </div>
-                  ` : ''}
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                  ${prefixLogoHtml}
                   <div class="refinery-main-title">${shopTitle}</div>
                 </div>
                 ${addressText ? `<div style="font-size: 9.5px; font-weight: 700; color: #1b4f9c; margin-top: 3px;">${addressText}</div>` : ''}
-                <div style="margin-top: 3px;">
-                  <span class="refinery-sample-banner">${sampleBanner}</span>
-                </div>
               </div>
             </div>
           </div>
 
-          <!-- MIDDLE BODY: LEFT (Item Name + Sample Photo + Word Digits) | CENTER (Vertical FINENESS + Seal + Mark) | RIGHT (S.No, W, T, P + Prop) -->
-          <div style="display: grid; grid-template-columns: 31% 33% 36%; gap: 8px; align-items: stretch; flex: 1; margin-top: 4px;">
+          <!-- MIDDLE BODY: LEFT (Item Name + Sample Photo + Word Digits) | CENTER (Sample Banner Above FINENESS Seal + Mark + Touch with . instead of ★) | RIGHT (S.No, Empty W, T, P + Prop) -->
+          <div style="display: grid; grid-template-columns: 31% 33% 36%; gap: 8px; align-items: stretch; flex: 1; margin-top: 3px;">
             
-            <!-- COLUMN 1 (LEFT): Item Name Line + Rectangular Product Photo + Bottom Left Word Digits -->
+            <!-- COLUMN 1 (LEFT): Item Name Line + Rectangular Product Photo + Bottom Word Digits -->
             <div style="display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="border-bottom: 1.2px solid #1b4f9c; text-align: center; font-size: 12px; font-weight: 800; color: #0f172a; padding-bottom: 1px; margin-bottom: 5px; min-height: 17px;">
@@ -1086,41 +1079,50 @@
                 </div>
               </div>
 
-              <!-- Bottom Left: Digit Words + Red Touch/Pure Display -->
-              <div style="padding-top: 4px;">
-                <div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: #1b4f9c; padding: 0 4px;">
-                  <span>${digitWords.firstWord}</span>
-                  <span>${digitWords.secondWord}</span>
+              <!-- Bottom Left: Touch Number Words -->
+              <div style="padding-top: 4px; min-height: 18px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; color: #1b4f9c; padding: 0 2px;">
+                  ${touchWordsHtml}
                 </div>
               </div>
             </div>
 
-            <!-- COLUMN 2 (CENTER): Vertical FINENESS + Circular Seal + Mark Line + Big Red Pure/Touch Star -->
-            <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-top: 2px;">
+            <!-- COLUMN 2 (CENTER): Sample Banner Above Fineness (in exact position) + Mark + Big Touch with Fullstop (.) -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-top: 0;">
+              <!-- Sample Banner Title Centered Above Fineness -->
+              <div style="text-align: center; width: 100%; margin-bottom: 3px;">
+                <span class="refinery-sample-banner">${sampleBanner}</span>
+              </div>
+
+              <!-- Fineness in exact center position -->
               <div style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
                 <div class="vertical-fineness">FINENESS</div>
-                <div>${centerEmblemHtml}</div>
+                <div>${finenessSealHtml}</div>
               </div>
 
               <!-- Mark Field -->
-              <div style="width: 100%; margin-top: 4px;">
+              <div style="width: 100%; margin-top: 3px;">
                 <div style="font-size: 10.5px; font-weight: 800; color: #1b4f9c; text-align: left; padding-left: 8px;">Mark</div>
                 <div class="refinery-field-line" style="font-size: 12px;">
-                  ${escapeHtml(item.mark || 'n/rt')}
+                  ${escapeHtml(item.mark || '')}
                 </div>
               </div>
 
-              <!-- Big Red Purity Highlight (Matching "80 ★ 80" style with Big Pure) -->
-              <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 2px;">
-                <span class="refinery-red-big">${touchRounded}</span>
-                <span style="color: #1b4f9c; font-size: 16px; line-height: 1;">★</span>
-                <span class="refinery-red-big" style="font-size: 32px;">${pureDisplay}</span>
+              <!-- Big Touch Value with Fullstop (.) Instead of Star -->
+              <div style="display: flex; align-items: baseline; justify-content: center; gap: 2px; padding-top: 2px; min-height: 30px;">
+                ${hasTouch
+                  ? `
+                    <span class="refinery-red-big" style="font-size: 30px;">${escapeHtml(touchInfo.formattedTouch)}</span>
+                    <span style="color: #d62828; font-size: 28px; font-weight: 900; line-height: 1;">.</span>
+                  `
+                  : ''
+                }
               </div>
             </div>
 
-            <!-- COLUMN 3 (RIGHT): S. No., W, T, P (Big Pure) + Prop Signature + Bottom Right Digit Words -->
+            <!-- COLUMN 3 (RIGHT): S. No., Always Empty W / T / P Lines + Prop Signature + Touch Number Words -->
             <div style="display: flex; flex-direction: column; justify-content: space-between; padding-left: 4px;">
-              <div style="display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; font-weight: 800;">
+              <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; font-weight: 800;">
                 <!-- S. No. -->
                 <div style="display: flex; align-items: flex-end; gap: 6px;">
                   <span style="width: 38px; white-space: nowrap;">S. No.</span>
@@ -1129,28 +1131,22 @@
                   </div>
                 </div>
 
-                <!-- W (Weight) -->
+                <!-- W (Always Empty) -->
                 <div style="display: flex; align-items: flex-end; gap: 6px;">
                   <span style="width: 38px; white-space: nowrap;">W</span>
-                  <div class="refinery-field-line" style="flex: 1;">
-                    ${item.weight} g
-                  </div>
+                  <div class="refinery-field-line" style="flex: 1;"></div>
                 </div>
 
-                <!-- T (Touch) -->
+                <!-- T (Always Empty) -->
                 <div style="display: flex; align-items: flex-end; gap: 6px;">
                   <span style="width: 38px; white-space: nowrap;">T</span>
-                  <div class="refinery-field-line" style="flex: 1;">
-                    ${item.touch} %
-                  </div>
+                  <div class="refinery-field-line" style="flex: 1;"></div>
                 </div>
 
-                <!-- P (Pure — EXTRA BIG) -->
-                <div style="display: flex; align-items: flex-end; gap: 6px; margin-top: 2px;">
-                  <span style="width: 38px; white-space: nowrap; font-size: 13px; font-weight: 900;">P</span>
-                  <div class="refinery-field-line" style="flex: 1; min-height: 26px; font-size: 24px; font-weight: 900; color: #d62828; font-family: Georgia, serif;">
-                    ${item.pure} g
-                  </div>
+                <!-- P (Always Empty) -->
+                <div style="display: flex; align-items: flex-end; gap: 6px;">
+                  <span style="width: 38px; white-space: nowrap;">P</span>
+                  <div class="refinery-field-line" style="flex: 1;"></div>
                 </div>
               </div>
 
@@ -1163,10 +1159,9 @@
                   </div>
                 </div>
 
-                <!-- Bottom Right Digit Words -->
-                <div style="display: flex; justify-content: space-around; font-size: 10.5px; font-weight: 900; letter-spacing: 0.5px; color: #1b4f9c; margin-top: 4px;">
-                  <span>${digitWords.firstWord}</span>
-                  <span>${digitWords.secondWord}</span>
+                <!-- Touch Number Words on Right Side -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 4px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px; color: #1b4f9c; margin-top: 4px; min-height: 14px;">
+                  ${touchWordsHtml}
                 </div>
               </div>
             </div>
