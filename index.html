@@ -200,28 +200,17 @@
         </div>
       </div>
 
-      <!-- Line Items Card -->
+      <!-- Items / Particulars Card (Stacked One Underneath Another, No + Add Item Button, With Mark) -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
             <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i> Items / Particulars
           </span>
-          <button type="button" onclick="addItemRow()" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-200 transition active:scale-95">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Item
-          </button>
+          <span class="text-[11px] font-medium text-slate-400">One underneath another</span>
         </div>
 
-        <!-- Column Labels -->
-        <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">
-          <div class="col-span-4">Item Name</div>
-          <div class="col-span-2 text-center">Weight</div>
-          <div class="col-span-2 text-center">Touch</div>
-          <div class="col-span-2 text-center">Pure</div>
-          <div class="col-span-2 text-center">Image</div>
-        </div>
-
-        <!-- Dynamic Item Rows -->
-        <div id="items-container" class="space-y-2"></div>
+        <!-- Stacked Item Entry Container -->
+        <div id="items-container" class="space-y-3"></div>
 
         <!-- Summary Box -->
         <div class="bg-slate-900 text-white rounded-xl p-3.5">
@@ -460,7 +449,7 @@
       loadShopSettings();
       loadRecords();
       setDefaultFormMeta();
-      addItemRow();
+      renderStackedItemCard();
       lucide.createIcons();
     });
 
@@ -470,15 +459,14 @@
       syncAutoSerialNumber();
     }
 
-    // Automatically computes and updates S. No. from saved records + stored counter
     function getNextSerialNumber() {
       const storedNext = parseInt(localStorage.getItem(STORAGE_KEY_SERIAL) || '0', 10);
       const maxFromRecords = records.reduce((max, r) => {
         const num = parseInt(String(r.billNumber || '').replace(/\D/g, ''), 10);
         return !isNaN(num) && num > max ? num : max;
-      }, 0);
+      }, 100);
 
-      const candidate = Math.max(maxFromRecords + 1, storedNext || 1);
+      const candidate = Math.max(maxFromRecords + 1, storedNext || 101);
       return String(candidate);
     }
 
@@ -496,7 +484,7 @@
       document.getElementById('bill-number').value = String(nextNum);
     }
 
-    // ==================== SHOP SETTINGS (SAVE ONCE, PERSIST FOREVER) ====================
+    // ==================== SHOP SETTINGS ====================
     function loadShopSettings() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY_SHOP);
@@ -591,88 +579,85 @@
       }
     }
 
-    // ==================== DYNAMIC ITEM ROWS ====================
-    function addItemRow(prefill = {}) {
+    // ==================== STACKED ITEM ENTRY (ONE UNDERNEATH ANOTHER + MARK + ADD IMAGE) ====================
+    function renderStackedItemCard(prefill = {}) {
       rowCounter++;
       const rowId = `item-row-${rowCounter}`;
       const container = document.getElementById('items-container');
+      container.innerHTML = '';
 
       const rowEl = document.createElement('div');
       rowEl.id = rowId;
-      rowEl.className = 'item-row bg-slate-50/80 border border-slate-200/90 rounded-xl p-2 space-y-1.5';
+      rowEl.className = 'item-row bg-slate-50/90 border border-slate-200 rounded-xl p-3 space-y-2.5';
       rowEl.dataset.image = prefill.image || '';
 
       rowEl.innerHTML = `
-        <div class="grid grid-cols-12 gap-1.5 items-center">
-          <div class="col-span-4">
-            <input type="text" placeholder="Item name" value="${escapeHtml(prefill.name || '')}"
-              oninput="recalculateTotals()"
-              class="item-name w-full px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
-          </div>
-
-          <div class="col-span-2">
-            <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.weight || ''}"
-              oninput="calculateRowPure('${rowId}')"
-              class="item-weight w-full px-1.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-center text-slate-800 focus:outline-none focus:border-emerald-500" />
-          </div>
-
-          <div class="col-span-2">
-            <input type="number" step="0.01" min="0" max="100" placeholder="0.00" value="${prefill.touch || ''}"
-              oninput="calculateRowPure('${rowId}')"
-              class="item-touch w-full px-1.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-center text-slate-800 focus:outline-none focus:border-emerald-500" />
-          </div>
-
-          <div class="col-span-2">
-            <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.pure || ''}"
-              oninput="recalculateTotals()"
-              class="item-pure w-full px-1.5 py-1.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs font-bold text-center text-emerald-800 focus:outline-none focus:border-emerald-500" />
-          </div>
-
-          <div class="col-span-2 flex items-center justify-center gap-1">
-            <label title="Add Item Image" class="cursor-pointer flex-1 h-8 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center gap-1 px-1.5 text-[10px] font-bold transition active:scale-95">
-              <i data-lucide="camera" class="w-3.5 h-3.5 shrink-0"></i>
-              <span class="img-btn-label">${prefill.image ? 'Change' : 'Add'}</span>
-              <input type="file" accept="image/*" capture="environment" onchange="handleRowImageSelect(event, '${rowId}')" class="hidden" />
-            </label>
-            <button type="button" onclick="removeItemRow('${rowId}')" title="Remove Item" class="w-7 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition shrink-0">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
+        <!-- 1. Item Name -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Item Name</label>
+          <input type="text" placeholder="e.g. Gold Chain / Silver Payal" value="${escapeHtml(prefill.name || '')}"
+            oninput="recalculateTotals()"
+            class="item-name w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <div class="row-image-preview ${prefill.image ? 'flex' : 'hidden'} items-center justify-between bg-white border border-slate-200 rounded-lg px-2 py-1.5">
-          <div class="flex items-center gap-2">
-            <img src="${prefill.image || ''}" alt="Item" onclick="openRowImageZoom('${rowId}')" class="row-thumb w-10 h-10 rounded-md object-cover border border-slate-200 cursor-pointer" />
+        <!-- 2. Mark -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Mark</label>
+          <input type="text" placeholder="e.g. 916 / HUID / Stamp Mark" value="${escapeHtml(prefill.mark || '')}"
+            oninput="recalculateTotals()"
+            class="item-mark w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <!-- 3. Weight -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Weight (g)</label>
+          <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.weight || ''}"
+            oninput="calculateRowPure('${rowId}')"
+            class="item-weight w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <!-- 4. Touch -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Touch (%)</label>
+          <input type="number" step="0.01" min="0" max="100" placeholder="0.00" value="${prefill.touch || ''}"
+            oninput="calculateRowPure('${rowId}')"
+            class="item-touch w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <!-- 5. Pure -->
+        <div>
+          <label class="block text-[11px] font-bold text-emerald-700 mb-1">Pure (g)</label>
+          <input type="number" step="0.001" min="0" placeholder="0.000" value="${prefill.pure || ''}"
+            oninput="recalculateTotals()"
+            class="item-pure w-full px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <!-- 6. Add Image Button -->
+        <div class="pt-1">
+          <label class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center gap-2 text-xs font-bold transition active:scale-[0.99]">
+            <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+            <span class="img-btn-label">${prefill.image ? 'Change Image' : 'Add Image'}</span>
+            <input type="file" accept="image/*" capture="environment" onchange="handleRowImageSelect(event, '${rowId}')" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Attached Image Preview Strip -->
+        <div class="row-image-preview ${prefill.image ? 'flex' : 'hidden'} items-center justify-between bg-white border border-slate-200 rounded-xl px-2.5 py-2">
+          <div class="flex items-center gap-2.5">
+            <img src="${prefill.image || ''}" alt="Item" onclick="openRowImageZoom('${rowId}')" class="row-thumb w-12 h-12 rounded-lg object-cover border border-slate-200 cursor-pointer" />
             <div>
-              <p class="text-[11px] font-bold text-slate-700">Item Photo Attached</p>
-              <button type="button" onclick="openRowImageZoom('${rowId}')" class="text-[10px] text-sky-600 font-semibold hover:underline">Tap to view full image</button>
+              <p class="text-xs font-bold text-slate-700">Item Photo Attached</p>
+              <button type="button" onclick="openRowImageZoom('${rowId}')" class="text-[11px] text-sky-600 font-semibold hover:underline">Tap to view full image</button>
             </div>
           </div>
-          <button type="button" onclick="clearRowImage('${rowId}')" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 px-2 py-1 rounded-md hover:bg-rose-50">
-            Remove Photo
+          <button type="button" onclick="clearRowImage('${rowId}')" class="text-xs font-semibold text-rose-500 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50">
+            Remove
           </button>
         </div>
       `;
 
       container.appendChild(rowEl);
       lucide.createIcons();
-      recalculateTotals();
-    }
-
-    function removeItemRow(rowId) {
-      const container = document.getElementById('items-container');
-      if (container.children.length <= 1) {
-        const row = document.getElementById(rowId);
-        row.querySelector('.item-name').value = '';
-        row.querySelector('.item-weight').value = '';
-        row.querySelector('.item-touch').value = '';
-        row.querySelector('.item-pure').value = '';
-        clearRowImage(rowId);
-        recalculateTotals();
-        return;
-      }
-      const el = document.getElementById(rowId);
-      if (el) el.remove();
       recalculateTotals();
     }
 
@@ -699,11 +684,12 @@
 
       rows.forEach((row) => {
         const name = row.querySelector('.item-name').value.trim();
+        const mark = row.querySelector('.item-mark').value.trim();
         const weight = parseFloat(row.querySelector('.item-weight').value) || 0;
         const pure = parseFloat(row.querySelector('.item-pure').value) || 0;
         const hasImage = Boolean(row.dataset.image);
 
-        if (name || weight > 0 || pure > 0 || hasImage) {
+        if (name || mark || weight > 0 || pure > 0 || hasImage) {
           validCount++;
         }
         totalWeight += weight;
@@ -720,7 +706,7 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      compressImageFile(file, 650, 0.85, (compressedBase64) => {
+      compressImageFile(file, 700, 0.85, (compressedBase64) => {
         const row = document.getElementById(rowId);
         if (!row) return;
 
@@ -732,7 +718,7 @@
         thumb.src = compressedBase64;
         previewBox.classList.remove('hidden');
         previewBox.classList.add('flex');
-        btnLabel.textContent = 'Change';
+        btnLabel.textContent = 'Change Image';
         recalculateTotals();
         showToast('Item image attached!');
       });
@@ -751,7 +737,7 @@
       thumb.src = '';
       previewBox.classList.add('hidden');
       previewBox.classList.remove('flex');
-      btnLabel.textContent = 'Add';
+      btnLabel.textContent = 'Add Image';
       recalculateTotals();
     }
 
@@ -825,14 +811,16 @@
       const items = [];
       document.querySelectorAll('.item-row').forEach((row) => {
         const name = row.querySelector('.item-name').value.trim();
+        const mark = row.querySelector('.item-mark').value.trim();
         const weight = parseFloat(row.querySelector('.item-weight').value) || 0;
         const touch = parseFloat(row.querySelector('.item-touch').value) || 0;
         const pure = parseFloat(row.querySelector('.item-pure').value) || 0;
         const image = row.dataset.image || '';
 
-        if (name || weight > 0 || touch > 0 || pure > 0 || image) {
+        if (name || mark || weight > 0 || touch > 0 || pure > 0 || image) {
           items.push({
             name: name || 'Item',
+            mark: mark || '—',
             weight: weight.toFixed(3),
             touch: touch.toFixed(2),
             pure: pure.toFixed(3),
@@ -842,7 +830,7 @@
       });
 
       if (items.length === 0) {
-        showToast('Please add at least one item', 'error');
+        showToast('Please fill in item details', 'error');
         return null;
       }
 
@@ -919,74 +907,71 @@
     function resetCurrentForm(showNotification = false) {
       document.getElementById('customer-name').value = '';
       document.getElementById('customer-phone').value = '';
-      document.getElementById('items-container').innerHTML = '';
-      rowCounter = 0;
-      addItemRow();
+      renderStackedItemCard();
       document.getElementById('bill-date').value = new Date().toISOString().split('T')[0];
       syncAutoSerialNumber();
       if (showNotification) showToast('Form cleared');
     }
 
-    // ==================== HALF-A4 CERTIFICATE (LARGE LEFT IMAGE + RIGHT PRODUCT DETAILS) ====================
+    // ==================== HALF-A4 CERTIFICATE ====================
+    // Layout: Customer & Number details on the LEFT before Product Image -> Product Image in MIDDLE -> Product Details (with BIG PURE) on the RIGHT
     function renderHalfA4Certificate(record) {
       const container = document.getElementById('printable-receipt-area');
       const formattedDate = formatDisplayDate(record.billDate);
 
-      // Collect item photos for the large left-side showcase
-      const attachedPhotos = record.items
-        .map((it, idx) => ({ ...it, index: idx + 1 }))
-        .filter((it) => it.image);
+      const primaryItem = record.items[0] || { name: '—', mark: '—', weight: '0.000', touch: '0.00', pure: '0.000', image: '' };
+      const photoItem = record.items.find((it) => it.image) || primaryItem;
 
-      const leftPhotoPanelHtml = attachedPhotos.length > 0
+      const imagePanelHtml = photoItem.image
         ? `
-          <div style="display: flex; flex-direction: column; gap: 6px; height: 100%; justify-content: space-between;">
-            <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center;">
-              ${attachedPhotos.slice(0, 2).map((p) => `
-                <div style="border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 3px; background: #f8fafc; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden;">
-                  <img src="${p.image}" alt="${escapeHtml(p.name)}" style="width: 100%; height: ${attachedPhotos.length === 1 ? '86mm' : '40mm'}; object-fit: contain; border-radius: 2px; display: block; margin: 0 auto;" />
-                  <div style="font-size: 10px; font-weight: 800; color: #1d5ba6; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                    #${p.index} ${escapeHtml(p.name)}
-                  </div>
-                </div>
-              `).join('')}
+          <div style="border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 4px; background: #f8fafc; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+            <img src="${photoItem.image}" alt="${escapeHtml(photoItem.name)}" style="width: 100%; max-height: 82mm; object-fit: contain; border-radius: 2px; display: block;" />
+            <div style="font-size: 9.5px; font-weight: 800; color: #1d5ba6; margin-top: 3px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">
+              ${escapeHtml(photoItem.name)}
             </div>
-            ${attachedPhotos.length > 2
-              ? `<div style="font-size: 9px; font-weight: 700; text-align: center; color: #475569;">+${attachedPhotos.length - 2} more photo(s) in record</div>`
-              : ''
-            }
           </div>
         `
         : `
-          <div style="height: 100%; min-height: 82mm; border: 1.5px dashed #94a3b8; border-radius: 4px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; text-align: center; padding: 8px;">
-            <div style="font-size: 11px; font-weight: 700;">No Item Photo</div>
-            <div style="font-size: 9px; margin-top: 2px;">Add an image on any item row to display it here</div>
+          <div style="border: 1.5px dashed #94a3b8; border-radius: 4px; background: #f8fafc; height: 100%; min-height: 78mm; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; text-align: center; padding: 6px;">
+            <div style="font-size: 11px; font-weight: 700;">No Image</div>
+            <div style="font-size: 9px; margin-top: 2px;">Attach an image to display here</div>
           </div>
         `;
 
-      const itemRowsHtml = record.items.map((item, idx) => `
-        <tr style="border-bottom: 1px solid #cbd5e1;">
-          <td style="padding: 4px 6px; text-align: center; font-weight: 700;">${idx + 1}</td>
-          <td style="padding: 4px 6px; text-align: left; font-weight: 700;">${escapeHtml(item.name)}</td>
-          <td style="padding: 4px 6px; text-align: right; font-weight: 700;">${item.weight} g</td>
-          <td style="padding: 4px 6px; text-align: right; font-weight: 700; color: #c8232c;">${item.touch} %</td>
-          <td style="padding: 4px 6px; text-align: right; font-weight: 800; color: #0f172a;">${item.pure} g</td>
-        </tr>
+      const rightDetailsHtml = record.items.map((item, idx) => `
+        <div style="${idx > 0 ? 'margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1;' : ''} background: #f8fafc; border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 7px 9px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 5px;">
+            <span style="font-size: 12px; font-weight: 800; color: #0f172a;">${escapeHtml(item.name)}</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #1d5ba6; background: #eff6ff; padding: 1px 6px; border-radius: 3px;">Mark: ${escapeHtml(item.mark || '—')}</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 11.5px; font-weight: 700; color: #1e293b; align-items: center;">
+            <div>Weight: <span style="color: #0f172a;">${item.weight} g</span></div>
+            <div>Touch: <span style="color: #c8232c;">${item.touch} %</span></div>
+          </div>
+
+          <!-- BIG PURE DISPLAY -->
+          <div style="margin-top: 7px; padding: 6px 8px; background: #eff6ff; border: 1.5px solid #1d5ba6; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 900; color: #1d5ba6; letter-spacing: 0.5px; text-transform: uppercase;">PURE</span>
+            <span style="font-size: 24px; font-weight: 900; color: #c8232c; line-height: 1; font-family: Georgia, serif;">${item.pure} g</span>
+          </div>
+        </div>
       `).join('');
 
       container.innerHTML = `
         <div class="cert-wrapper">
           <div class="cert-inner">
-            <!-- Top Header -->
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #1d5ba6; padding-bottom: 5px; margin-bottom: 6px;">
+            <!-- Top Shop Header -->
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid #1d5ba6; padding-bottom: 5px; margin-bottom: 7px;">
               <div style="display: flex; align-items: center; gap: 10px;">
-                ${shopSettings.logo ? `<img src="${shopSettings.logo}" alt="Logo" style="width: 44px; height: 44px; object-fit: contain;" />` : ''}
+                ${shopSettings.logo ? `<img src="${shopSettings.logo}" alt="Logo" style="width: 42px; height: 42px; object-fit: contain;" />` : ''}
                 <div>
                   <div class="cert-title">${escapeHtml(shopSettings.name || 'TESTING CENTER')}</div>
-                  ${shopSettings.tagline ? `<div style="font-size: 10.5px; font-weight: 700; color: #1d5ba6; margin-top: 1px;">${escapeHtml(shopSettings.tagline)}</div>` : ''}
+                  ${shopSettings.tagline ? `<div style="font-size: 10px; font-weight: 700; color: #1d5ba6; margin-top: 1px;">${escapeHtml(shopSettings.tagline)}</div>` : ''}
                   ${shopSettings.address ? `<div style="font-size: 9.5px; color: #334155;">${escapeHtml(shopSettings.address)}</div>` : ''}
                 </div>
               </div>
-              <div style="text-align: right; font-size: 10.5px; font-weight: 700;">
+              <div style="text-align: right; font-size: 10px; font-weight: 700;">
                 ${shopSettings.phone ? `<div>Ph: ${escapeHtml(shopSettings.phone)}</div>` : ''}
                 <div style="margin-top: 3px;">
                   <span class="cert-banner">TESTING REPORT</span>
@@ -994,53 +979,51 @@
               </div>
             </div>
 
-            <!-- Main Two-Column Body: Big Image on LEFT | Product & Testing Details on RIGHT -->
-            <div style="display: grid; grid-template-columns: 42% 58%; gap: 10px; align-items: stretch; flex: 1;">
-              <!-- LEFT SIDE: Large Picture -->
-              <div>
-                ${leftPhotoPanelHtml}
+            <!-- 3-Column Body: LEFT = Customer & Number Details | MIDDLE = Product Image | RIGHT = Product Details & BIG PURE -->
+            <div style="display: grid; grid-template-columns: 27% 31% 42%; gap: 8px; align-items: stretch; flex: 1;">
+              <!-- LEFT: Customer & Number Details (Before Product Image) -->
+              <div style="border: 1.5px solid #1d5ba6; border-radius: 4px; padding: 7px 8px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; font-weight: 700; color: #0f172a;">
+                <div style="space-y: 5px;">
+                  <div style="font-size: 10px; font-weight: 900; text-transform: uppercase; color: #1d5ba6; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-bottom: 5px;">
+                    Customer Details
+                  </div>
+                  <div style="margin-bottom: 5px;">
+                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">S. No.</div>
+                    <div style="font-size: 13px; font-weight: 900; color: #c8232c;">${escapeHtml(record.billNumber)}</div>
+                  </div>
+                  <div style="margin-bottom: 5px;">
+                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Customer Name</div>
+                    <div style="font-size: 11.5px; font-weight: 800; word-break: break-word;">${escapeHtml(record.customerName)}</div>
+                  </div>
+                  <div style="margin-bottom: 5px;">
+                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Phone No.</div>
+                    <div style="font-size: 11px; font-weight: 700;">${escapeHtml(record.customerPhone || '—')}</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 9.5px; color: #475569; text-transform: uppercase;">Date</div>
+                    <div style="font-size: 11px; font-weight: 700;">${formattedDate}</div>
+                  </div>
+                </div>
               </div>
 
-              <!-- RIGHT SIDE: Customer Meta + Product Details Table + Totals -->
+              <!-- MIDDLE: Product Image -->
+              <div>
+                ${imagePanelHtml}
+              </div>
+
+              <!-- RIGHT: Product Details & BIG PURE -->
               <div style="display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 11px; font-weight: 700; margin-bottom: 6px; background: #f8fafc; padding: 4px 8px; border: 1px solid #cbd5e1;">
-                    <div>S. No.: <span style="color: #c8232c;">${escapeHtml(record.billNumber)}</span></div>
-                    <div>Date: <span style="color: #0f172a;">${formattedDate}</span></div>
-                    <div style="width: 100%;">Customer: <span style="color: #0f172a;">${escapeHtml(record.customerName)}</span> ${record.customerPhone ? `(${escapeHtml(record.customerPhone)})` : ''}</div>
-                  </div>
-
-                  <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; border: 1.5px solid #1d5ba6;">
-                    <thead>
-                      <tr style="background: #1d5ba6; color: #ffffff; font-size: 10px; text-transform: uppercase;">
-                        <th style="padding: 4px 5px; width: 8%;">#</th>
-                        <th style="padding: 4px 5px; text-align: left; width: 34%;">Product / Item</th>
-                        <th style="padding: 4px 5px; text-align: right; width: 19%;">Weight</th>
-                        <th style="padding: 4px 5px; text-align: right; width: 19%;">Touch</th>
-                        <th style="padding: 4px 5px; text-align: right; width: 20%;">Pure</th>
-                      </tr>
-                    </thead>
-                    <tbody style="color: #0f172a;">
-                      ${itemRowsHtml}
-                    </tbody>
-                    <tfoot>
-                      <tr style="background: #eff6ff; border-top: 1.5px solid #1d5ba6; font-weight: 800; color: #1d5ba6;">
-                        <td colspan="2" style="padding: 5px 6px; text-align: right;">TOTAL (${record.items.length}):</td>
-                        <td style="padding: 5px 6px; text-align: right;">${record.totalWeight} g</td>
-                        <td style="padding: 5px 6px; text-align: right;">—</td>
-                        <td style="padding: 5px 6px; text-align: right; color: #c8232c;">${record.totalPure} g</td>
-                      </tr>
-                    </tfoot>
-                  </table>
+                  ${rightDetailsHtml}
                 </div>
 
                 <!-- Footer Signature -->
-                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 5px; border-top: 1px dashed #94a3b8; font-size: 10px;">
-                  <div style="color: #475569; max-width: 58%;">
-                    * Tested results apply to the submitted sample.
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; padding-top: 4px; border-top: 1px dashed #94a3b8; font-size: 9.5px;">
+                  <div style="color: #475569; max-width: 52%;">
+                    * Sample test report.
                   </div>
-                  <div style="text-align: center; min-width: 120px;">
-                    <div style="height: 16px;"></div>
+                  <div style="text-align: center; min-width: 105px;">
+                    <div style="height: 14px;"></div>
                     <div style="border-top: 1px solid #1d5ba6; padding-top: 2px; font-weight: 700; color: #1d5ba6;">
                       ${escapeHtml(shopSettings.footer || 'Authorized Signatory')}
                     </div>
@@ -1074,7 +1057,7 @@
           String(r.customerName).toLowerCase().includes(q) ||
           String(r.billNumber).toLowerCase().includes(q) ||
           String(r.customerPhone || '').toLowerCase().includes(q) ||
-          r.items.some((it) => it.name.toLowerCase().includes(q));
+          r.items.some((it) => it.name.toLowerCase().includes(q) || String(it.mark || '').toLowerCase().includes(q));
         return matchesDate && matchesQuery;
       });
     }
@@ -1121,7 +1104,7 @@
                     <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">#${escapeHtml(rec.billNumber)}</span>
                     <h3 class="font-bold text-sm text-slate-800">${escapeHtml(rec.customerName)}</h3>
                   </div>
-                  <p class="text-[11px] text-slate-400 mt-0.5">${formatDisplayDate(rec.billDate)} • ${rec.items.length} item(s)</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${formatDisplayDate(rec.billDate)} • Mark: ${escapeHtml(rec.items[0]?.mark || '—')}</p>
                 </div>
               </div>
               <div class="text-right">
@@ -1186,6 +1169,7 @@
             'Phone': rec.customerPhone || '',
             'Item #': idx + 1,
             'Item Name': item.name,
+            'Mark': item.mark || '',
             'Weight (g)': parseFloat(item.weight),
             'Touch (%)': parseFloat(item.touch),
             'Pure (g)': parseFloat(item.pure),
