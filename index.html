@@ -15,8 +15,13 @@
   <!-- SheetJS for Excel (.xlsx) Export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
-  <style>
+ <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+    @page {
+      size: A5 landscape;
+      margin: 5mm;
+    }
 
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
@@ -40,12 +45,13 @@
       width: 4px;
       height: 4px;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
     }
 
-    /* ==================== EXACT CERTIFICATE / HALF-A4 PRINT STYLING ==================== */
+    /* ==================== A5 CERTIFICATE STYLING ==================== */
     .refinery-cert-outer {
       font-family: Arial, Helvetica, sans-serif;
       background: #ffffff;
@@ -55,7 +61,7 @@
       padding: 3px;
       box-sizing: border-box;
       width: 100%;
-      height: 134mm;
+      min-height: 130mm;
       position: relative;
     }
 
@@ -87,7 +93,7 @@
       font-family: 'Times New Roman', serif;
       font-weight: 800;
       margin-top: 30px;
-      margin-left: 5px:
+      margin-left: 5px;
       font-size: 13px;
       letter-spacing: 1.2px;
       color: #1c539f;
@@ -95,12 +101,12 @@
       border-radius: 8px;
       padding: 4px 10px;
       display: inline-block;
-      background: #fff;
+      background: #ffffff;
       text-transform: uppercase;
     }
 
     .vertical-fineness-col {
-     display: flex;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -111,9 +117,16 @@
       line-height: 1.08;
       user-select: none;
     }
+
+    .fineness-label {
+      white-space: nowrap;
+      writing-mode: horizontal-tb;
+      width: auto;
+    }
+
     .refinery-testing-detail {
       margin-top: 30px;
-      margin-left: 5px:
+      margin-left: 5px;
       font-size: 13px;
       letter-spacing: 1.2px;
     }
@@ -122,7 +135,7 @@
       border-bottom: 1.5px solid #1c539f;
       min-height: 20px;
       margin-left: -5px;
-      padding: 0px 6px 2px 3px;
+      padding: 0 6px 2px 3px;
       font-weight: 800;
       color: #0f172a;
       font-size: 13px;
@@ -130,6 +143,21 @@
       align-items: flex-end;
       justify-content: center;
     }
+
+    /* ==================== A5 PRINT RULES ==================== */
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
 
       body * {
         visibility: hidden;
@@ -141,68 +169,38 @@
       }
 
       #printable-receipt-area {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 210mm !important;
-        height: 148.5mm !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 6mm 8mm !important;
-        background: #ffffff !important;
-        box-shadow: none !important;
+        position: static;
+        width: 100% !important;
+        max-width: 200mm !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
         border: none !important;
-        border-bottom: 1px dashed #94a3b8 !important;
-        box-sizing: border-box !important;
-        overflow: hidden;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
-      .refinery-cert-outer {
-        height: 135mm !important;
+      #printable-receipt-area .refinery-cert-outer,
+      .bill-card {
+        width: 100% !important;
+        height: 134mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .no-print,
+      button,
+      input[type="file"] {
+        display: none !important;
       }
     }
-    @page {
-  /* Use 'A5 landscape' if your certificate is wide, or 'A5 portrait' if it is tall */
-  size: A5 landscape;
-  margin: 6mm;
-}
-
-@media print {
-  html, body {
-    width: 100%;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .fineness-label {
-  white-space: nowrap;
-  writing-mode: horizontal-tb !important;
-  width: auto;
-}
-
-  /* Hide form inputs, buttons, and navigation during print */
-  .no-print, button, input[type="file"] {
-    display: none !important;
-  }
-
-  /* Fit the certificate cleanly inside A5 without clipping or page splits */
-  .bill-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    transform: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-}
-
   </style>
 </head>
 <body class="text-slate-800 pb-24">
