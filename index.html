@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Testing Form — Excel Ledger & Half-A4 Print</title>
+  <title>Testing Form — Excel Ledger & A5 Print</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -130,13 +130,47 @@
       align-items: flex-end;
       justify-content: center;
     }
+@page {
+  /* Use 'A5 landscape' if your certificate is wide, or 'A5 portrait' if it is tall */
+  size: A5 landscape;
+  margin: 6mm;
+}
 
-    /* Half of an A4 Sheet (Top Half: 210mm x 148.5mm) */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
+@media print {
+  html, body {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .fineness-label {
+  white-space: nowrap;
+  writing-mode: horizontal-tb !important;
+  width: auto;
+}
+
+  /* Hide form inputs, buttons, and navigation during print */
+  .no-print, button, input[type="file"] {
+    display: none !important;
+  }
+
+  /* Fit the certificate cleanly inside A5 without clipping or page splits */
+  .bill-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
 
       body * {
         visibility: hidden;
@@ -181,7 +215,7 @@
         </div>
         <div>
           <h1 id="header-shop-name" class="font-bold text-base leading-tight tracking-tight">Testing Form</h1>
-          <p id="header-shop-sub" class="text-[11px] text-slate-400">Half-A4 Testing Certificate & Excel Ledger</p>
+          <p id="header-shop-sub" class="text-[11px] text-slate-400">A5 Testing Certificate & Excel Ledger</p>
         </div>
       </div>
 
@@ -278,12 +312,12 @@
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="saveAndPreviewHalfA4()" class="col-span-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
           <i data-lucide="printer" class="w-4 h-4"></i>
-          Save & Print Half-A4 Certificate
+          Save & Print A5 Certificate
         </button>
 
         <button type="button" onclick="previewHalfA4Only()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
           <i data-lucide="eye" class="w-4 h-4 text-sky-400"></i>
-          Preview Half-A4
+          Preview A5
         </button>
 
         <button type="button" onclick="saveRecordOnly()" class="py-3 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
@@ -446,12 +480,12 @@
       <!-- Modal Header -->
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-sm">Half-A4 Certificate Preview</h3>
-          <p class="text-[11px] text-slate-400">Fits top half of an A4 sheet (210mm × 148.5mm)</p>
+          <h3 class="font-bold text-sm">A5 Certificate Preview</h3>
+          <p class="text-[11px] text-slate-400">Fits A5 sheet (148mm × 210mm portrait or 210mm × 148mm landscape)</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
-            <i data-lucide="printer" class="w-4 h-4"></i> Print Half-A4
+            <i data-lucide="printer" class="w-4 h-4"></i> Print A5
           </button>
           <button onclick="closePrintModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300">
             <i data-lucide="x" class="w-4 h-4"></i>
