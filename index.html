@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -15,7 +16,7 @@
   <!-- SheetJS for Excel (.xlsx) Export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
- <style>
+  <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
     @page {
@@ -148,6 +149,7 @@
 
     /* ==================== A5 PRINT RULES ==================== */
     @media print {
+
       html,
       body {
         width: 210mm;
@@ -188,7 +190,7 @@
       #printable-receipt-area .refinery-cert-outer,
       .bill-card {
         width: 100% !important;
-        height: 134mm !important;
+        height: auto !important;
         min-height: 0 !important;
         margin: 0 !important;
         box-sizing: border-box !important;
@@ -205,6 +207,7 @@
     }
   </style>
 </head>
+
 <body class="text-slate-800 pb-24">
 
   <!-- Top App Bar -->
@@ -228,7 +231,8 @@
   </header>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700 max-w-[90vw]">
+  <div id="toast"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700 max-w-[90vw]">
     <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toast-msg">Saved successfully</span>
   </div>
@@ -311,12 +315,12 @@
 
       <!-- Action Buttons -->
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="saveAndPreviewHalfA4()" class="col-span-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <button type="button" onclick="saveAndPreviewA5()" class="col-span-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
           <i data-lucide="printer" class="w-4 h-4"></i>
           Save & Print A5 Certificate
         </button>
 
-        <button type="button" onclick="previewHalfA4Only()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+        <button type="button" onclick="previewA5Only()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
           <i data-lucide="eye" class="w-4 h-4 text-sky-400"></i>
           Preview A5
         </button>
@@ -389,7 +393,8 @@
         </div>
 
         <p class="text-xs text-slate-500 leading-relaxed">
-          Save your shop details once below. They stay saved in your browser automatically for every certificate and print—no need to refill each time.
+          Save your shop details once below. They stay saved in your browser automatically for every certificate and
+          print—no need to refill each time.
         </p>
 
         <div class="space-y-3">
@@ -429,7 +434,8 @@
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Shop Logo (Take Photo or From Gallery)</label>
             <div class="flex items-center gap-3">
-              <div id="shop-logo-preview-box" class="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+              <div id="shop-logo-preview-box"
+                class="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                 <span class="text-[10px] font-extrabold text-slate-500">LOGO</span>
               </div>
               <div class="flex-1 flex flex-wrap gap-2">
@@ -475,7 +481,7 @@
     </div>
   </nav>
 
-  <!-- Half-A4 Certificate Print & Preview Modal -->
+  <!-- A5 Certificate Print & Preview Modal -->
   <div id="print-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
     <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
       <!-- Modal Header -->
@@ -496,7 +502,8 @@
 
       <!-- Printable Area -->
       <div class="p-4 bg-slate-100 overflow-x-auto">
-        <div id="printable-receipt-area" class="mx-auto bg-white shadow-md" style="width: 210mm; min-height: 148.5mm; padding: 6mm 8mm;">
+        <div id="printable-receipt-area" class="mx-auto bg-white shadow-md"
+          style="width: 210mm; min-height: 148.5mm; padding: 6mm 8mm;">
           <!-- Dynamic Certificate Content Injected Here -->
         </div>
       </div>
@@ -504,7 +511,8 @@
   </div>
 
   <!-- Image Zoom Preview Modal -->
-  <div id="image-preview-modal" onclick="closeImagePreview()" class="fixed inset-0 z-50 hidden bg-slate-950/85 items-center justify-center p-4">
+  <div id="image-preview-modal" onclick="closeImagePreview()"
+    class="fixed inset-0 z-50 hidden bg-slate-950/85 items-center justify-center p-4">
     <div class="relative max-w-md w-full bg-white rounded-2xl p-2 shadow-2xl" onclick="event.stopPropagation()">
       <button onclick="closeImagePreview()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-lg">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -971,7 +979,7 @@
       resetCurrentForm(false);
     }
 
-    function saveAndPreviewHalfA4() {
+    function saveAndPreviewA5() {
       const record = collectCurrentFormRecord();
       if (!record) return;
 
@@ -979,15 +987,15 @@
       persistRecords();
       advanceSerialNumberAfterSave(record.billNumber);
       showToast(`Record #${record.billNumber} saved!`);
-      renderHalfA4Certificate(record);
+      renderA5Certificate(record);
       openPrintModal();
       resetCurrentForm(false);
     }
 
-    function previewHalfA4Only() {
+    function previewA5Only() {
       const record = collectCurrentFormRecord();
       if (!record) return;
-      renderHalfA4Certificate(record);
+      renderA5Certificate(record);
       openPrintModal();
     }
 
@@ -1041,7 +1049,7 @@
     }
 
     // ==================== EXACT PRINTABLE CERTIFICATE RENDERING ====================
-    function renderHalfA4Certificate(record) {
+    function renderA5Certificate(record) {
       const container = document.getElementById('printable-receipt-area');
       const formattedDate = formatDisplayDate(record.billDate);
 
@@ -1312,7 +1320,7 @@
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
               <button onclick="reprintRecord('${rec.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1">
-                <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-400"></i> Print Half-A4
+                <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-400"></i> Print A5
               </button>
               <button onclick="deleteRecord('${rec.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">
                 Delete
@@ -1328,7 +1336,7 @@
     function reprintRecord(id) {
       const rec = records.find((r) => r.id === id);
       if (!rec) return;
-      renderHalfA4Certificate(rec);
+      renderA5Certificate(rec);
       openPrintModal();
     }
 
@@ -1419,4 +1427,5 @@
     }
   </script>
 </body>
+
 </html>
